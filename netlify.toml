@@ -1,0 +1,19 @@
+[build]
+  command = "npm run build"
+  publish = "dist"
+
+[build.environment]
+  # Astro needs Node 22.23.4 or newer; match the local toolchain.
+  NODE_VERSION = "24"
+
+# Astro fingerprints these files, so they can be cached for good.
+[[headers]]
+  for = "/_astro/*"
+  [headers.values]
+    Cache-Control = "public, max-age=31536000, immutable"
+
+# Photographs and masks for the film change rarely but keep their names.
+[[headers]]
+  for = "/velox/*"
+  [headers.values]
+    Cache-Control = "public, max-age=604800"
