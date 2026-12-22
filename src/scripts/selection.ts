@@ -75,9 +75,6 @@ export function bindSelection(signal: AbortSignal, change: (key: keyof Selection
 				document
 					.querySelectorAll('button[data-finish]')
 					.forEach((b) => (b.ariaPressed = String(b === button)));
-				document
-					.querySelectorAll<HTMLImageElement>('[data-pail]')
-					.forEach((img) => (img.hidden = img.dataset.pail !== finish));
 				change('silk');
 				return;
 			}

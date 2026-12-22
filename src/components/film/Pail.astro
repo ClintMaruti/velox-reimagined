@@ -1,0 +1,59 @@
+---
+// The pail that travels with the film. Its pictures come from the product range (see scripts/film/pail.ts).
+---
+
+<div id="pail" aria-hidden="true">
+	<div class="body">
+		<svg class="puddle" viewBox="0 0 640 170">
+			<path
+				fill="currentColor"
+				d="M92 62C150 22 262 30 338 24c92-7 190 2 232 36 26 21 60 22 62 45 2 20-44 19-78 29-46 14-92 32-170 26-52-4-84-14-132-8-62 8-128 6-160-16-22-15-78-12-84-34-6-20 52-20 84-40Z"
+			></path>
+			<path
+				fill="none"
+				stroke="white"
+				stroke-opacity=".5"
+				stroke-width="7"
+				stroke-linecap="round"
+				d="M74 112c22 16 52 26 92 27M520 122c20-3 38-7 54-14"
+			></path>
+		</svg>
+	</div>
+</div>
+<style>
+	#pail {
+		position: fixed;
+		inset: 0;
+		z-index: 3;
+		overflow: hidden;
+		visibility: hidden;
+		pointer-events: none;
+	}
+	.body {
+		position: absolute;
+		left: 0;
+		top: 0;
+		will-change: transform;
+	}
+	.body :global(img) {
+		position: absolute;
+		inset: 0;
+		width: 100%;
+		height: auto;
+		filter: drop-shadow(0 30px 28px rgba(0, 0, 0, 0.32));
+		will-change: transform, opacity;
+	}
+	.puddle {
+		position: absolute;
+		left: -14%;
+		top: 79%;
+		width: 128%;
+		opacity: 0;
+		transition: color 0.6s;
+	}
+	@media (scripting: none) {
+		#pail {
+			display: none;
+		}
+	}
+</style>

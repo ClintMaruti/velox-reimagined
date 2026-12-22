@@ -6,6 +6,7 @@ import { skimCoat } from '../../data/products.json';
 import { price } from '../../scripts/estimate';
 import Swatches from '../Swatches.astro';
 import CoatGauge from './CoatGauge.astro';
+import Pail from './Pail.astro';
 
 const base = `${import.meta.env.BASE_URL.replace(/\/$/, '')}/velox/`;
 const still = (i: number) => `url("${base}stills/still${i}.jpg")`;
@@ -13,6 +14,9 @@ const still = (i: number) => `url("${base}stills/still${i}.jpg")`;
 
 <div id="stage" aria-hidden="true" style={{ backgroundImage: still(0) }}>
 	<canvas id="cv" aria-hidden="true"></canvas>
+	<div class="scrim" data-scrim="hero"></div>
+	<div class="scrim" data-scrim="text"></div>
+	<div class="scrim" data-scrim="years"></div>
 </div>
 <div id="film">
 	{chapters.map(({ id, label, kicker, title, copy, closing, height, product }, i) => {
@@ -88,15 +92,7 @@ const still = (i: number) => `url("${base}stills/still${i}.jpg")`;
 									</div>
 									<Swatches id="int" />
 									<div class="prod">
-										{['silk', 'matt'].map((finish) => (
-											<Image
-												src={paint(finish).pail}
-												data-pail={finish}
-												hidden={finish === 'matt'}
-												width={240}
-												alt={`Pail of Velox ${paint(finish).name} Emulsion`}
-											/>
-										))}
+										<Image src={paint('silk').pail} width={240} alt="Pail of Velox Vinyl Silk Emulsion" />
 									</div>
 								</>
 							) : (
@@ -118,6 +114,7 @@ const still = (i: number) => `url("${base}stills/still${i}.jpg")`;
 	})}
 </div>
 <CoatGauge />
+<Pail />
 <script>
 	import { startFilm } from '../../scripts/film/film';
 	startFilm();
@@ -125,7 +122,10 @@ const still = (i: number) => `url("${base}stills/still${i}.jpg")`;
 <style>
 	#stage {
 		position: fixed;
-		inset: 0;
+		inset: 0 0 auto;
+		/* The tallest the screen gets, so a phone's address bar never resizes the film */
+		height: 100vh;
+		height: 100lvh;
 		z-index: 0;
 		background: #5b86c9 60% 60% / cover;
 	}
@@ -135,6 +135,11 @@ const still = (i: number) => `url("${base}stills/still${i}.jpg")`;
 		width: 100%;
 		height: 100%;
 		opacity: 0;
+	}
+	#stage :global(.still) {
+		position: absolute;
+		inset: 0;
+		background: 60% 60% / cover;
 	}
 	#stage.on canvas {
 		opacity: 1;
@@ -169,22 +174,25 @@ const still = (i: number) => `url("${base}stills/still${i}.jpg")`;
 	.pin > * {
 		pointer-events: auto;
 	}
-	/* A soft scrim behind the type, never a full card */
-	.pin::before {
-		content: '';
+	/* Keyboard focus always brings its chapter into full view */
+	.pin:has(:focus-visible) {
+		opacity: 1 !important;
+	}
+	/* A soft scrim behind the type, never a full card. It stays put while the text scrolls. */
+	.scrim {
 		position: absolute;
 		inset: 0;
-		z-index: -1;
-		pointer-events: none;
+		opacity: 0;
 		background:
 			radial-gradient(120% 70% at 0% 100%, rgba(8, 19, 45, 0.82), rgba(8, 19, 45, 0.45) 45%, transparent 75%),
 			linear-gradient(0deg, rgba(8, 19, 45, 0.45), transparent 40%);
 	}
-	#hero .pin::before {
+	.scrim[data-scrim='hero'] {
+		opacity: 1;
 		background: linear-gradient(90deg, rgba(8, 19, 45, 0.8), rgba(8, 19, 45, 0.45) 36%, transparent 60%);
 		mask: linear-gradient(#000 60%, transparent);
 	}
-	#years .pin::before {
+	.scrim[data-scrim='years'] {
 		background:
 			linear-gradient(180deg, rgba(8, 19, 45, 0.6), transparent 45%),
 			linear-gradient(0deg, rgba(8, 19, 45, 0.55), transparent 30%);
@@ -314,8 +322,12 @@ const still = (i: number) => `url("${base}stills/still${i}.jpg")`;
 		height: auto;
 		filter: drop-shadow(0 10px 12px rgba(8, 16, 44, 0.4));
 	}
-	.prod img[hidden] {
-		display: none;
+	/* With scripts on, one pail travels through the whole film instead (Pail.astro) */
+	@media (scripting: enabled) {
+		.prod img,
+		#inside .prod {
+			display: none;
+		}
 	}
 	#inside .prod {
 		position: absolute;
@@ -337,8 +349,7 @@ const still = (i: number) => `url("${base}stills/still${i}.jpg")`;
 	:is(#light, #fin) button {
 		min-height: 44px;
 		padding: 0 22px;
-		background: rgba(8, 19, 45, 0.42);
-		backdrop-filter: blur(6px);
+		background: rgba(8, 19, 45, 0.58);
 		font-weight: 600;
 		font-size: 16px;
 		text-shadow: none;
@@ -415,10 +426,10 @@ const still = (i: number) => `url("${base}stills/still${i}.jpg")`;
 		text-shadow: 0 1px 12px rgba(8, 19, 45, 0.85);
 	}
 	@media (max-width: 820px) {
-		#hero .pin::before {
+		.scrim[data-scrim='hero'] {
 			background: linear-gradient(180deg, rgba(8, 19, 45, 0.74), rgba(8, 19, 45, 0.42) 36%, transparent 50%);
 		}
-		.pin::before {
+		.scrim[data-scrim='text'] {
 			background: linear-gradient(0deg, rgba(8, 19, 45, 0.86), rgba(8, 19, 45, 0.55) 34%, transparent 58%);
 		}
 		#hero .pin {
@@ -573,6 +584,13 @@ const still = (i: number) => `url("${base}stills/still${i}.jpg")`;
 		}
 	}
 	@media (scripting: none) {
+		.pin::before {
+			content: '';
+			position: absolute;
+			inset: 0;
+			z-index: -1;
+			background: linear-gradient(0deg, rgba(8, 19, 45, 0.8), rgba(8, 19, 45, 0.4));
+		}
 		.chapter {
 			height: auto !important;
 			background: var(--still) 60% 60% / cover;

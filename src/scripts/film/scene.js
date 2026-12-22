@@ -3,9 +3,9 @@
 const ss = (a, b, x) => { x = Math.min(1, Math.max(0, (x - a) / (b - a))); return x * x * (3 - 2 * x); }, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
 const lin = h => [1, 3, 5].map(i => Math.pow(parseInt(h.substr(i, 2), 16) / 255, 2.2));
 // t, centre x, centre y, width shown (wide screens)
-const WIDE = [[0, 648, 402, 1280], [.55, 622, 408, 1200], [1.15, 474, 335, 690], [1.8, 462, 330, 620], [2.3, 412, 388, 236], [2.55, 414, 384, 262], [2.85, 450, 392, 580], [3.25, 590, 408, 1150], [3.95, 600, 408, 1170], [4.5, 625, 400, 1240], [4.95, 575, 420, 1100], [5.15, 440, 490, 640], [5.42, 421, 523.5, 213], [5.65, 421, 523.5, 209], [6, 440, 523.5, 168]];
+const WIDE = [[0, 648, 402, 1280], [.55, 622, 408, 1200], [1.15, 474, 335, 690], [1.8, 462, 330, 620], [2.3, 412, 388, 236], [2.55, 414, 384, 262], [2.85, 450, 392, 580], [3.25, 590, 408, 1150], [3.95, 600, 408, 1170], [4.5, 625, 400, 1240], [4.95, 575, 420, 1100], [5.15, 440, 490, 640], [5.29, 427, 513, 345], [5.42, 421, 523.5, 213], [5.65, 421, 523.5, 209], [6, 440, 523.5, 168]];
 // t, centre x, centre y, height shown (phones)
-const TALL = [[0, 428, 262, 1010], [.55, 428, 288, 960], [1.15, 420, 380, 640], [1.8, 424, 372, 600], [2.3, 421, 396, 172], [2.55, 421, 394, 186], [2.85, 414, 380, 560], [3.25, 418, 330, 876], [3.95, 418, 336, 862], [4.5, 420, 290, 956], [4.95, 421, 318, 900], [5.15, 421, 470, 520], [5.42, 421, 523.5, 133], [5.65, 421, 523.5, 133], [6, 428, 523.5, 131]];
+const TALL = [[0, 428, 262, 1010], [.55, 428, 288, 960], [1.15, 420, 380, 640], [1.8, 424, 372, 600], [2.3, 421, 396, 172], [2.55, 421, 394, 186], [2.85, 414, 380, 560], [3.25, 418, 330, 876], [3.95, 418, 336, 862], [4.5, 420, 290, 956], [4.95, 421, 318, 900], [5.15, 421, 470, 520], [5.29, 421, 505.5, 263], [5.42, 421, 523.5, 133], [5.65, 421, 523.5, 133], [6, 428, 523.5, 131]];
 // the opening shot: close on the bare wall while the strokes roll (wide, tall)
 const OPEN = [[0, 452, 352, 560], [0, 424, 360, 600]];
 // t, sky top, sky low, light, strength, cloud, rain, night, wet, softness of shadows
@@ -112,15 +112,17 @@ export async function createFilm(canvas, opts = {}) {
     gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_MIN_FILTER, gl.LINEAR_MIPMAP_LINEAR); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_S, gl.CLAMP_TO_EDGE); gl.texParameteri(gl.TEXTURE_2D, gl.TEXTURE_WRAP_T, gl.CLAMP_TO_EDGE); gl.uniform1i(U(['house', 'm1', 'm2', 'room', 'm3'][i]), i);
   });
   const still = !!opts.still, fall = opts.fall ?? (still ? 0 : 1);
-  let w = 1, h = 1, time = 4, intro = still ? 1 : 0, open = still || opts.open === false ? 1 : 0, swap = 1, since = 99, cOld = lin('#FFC300'), cNew = cOld, roomC = lin('#0B8457'), roomTo = roomC, silk = 1, silkTo = 1, mx = 0, my = 0, sx = 0, sy = 0, sky;
+  let w = 1, h = 1, time = 4, intro = still ? 1 : 0, open = still || opts.open === false ? 1 : 0, swap = 1, since = 99, cOld = lin('#FFC300'), cNew = cOld, cTo = cOld, skyRate = 14, roomC = lin('#0B8457'), roomTo = roomC, silk = 1, silkTo = 1, mx = 0, my = 0, sx = 0, sy = 0, sky;
   const mixK = (a, b, f) => a.map((v, j) => Array.isArray(v) ? v.map((x, k) => x + (b[j][k] - x) * f) : v + (b[j] - v) * f);
   return {
     size(W, H, pr) { w = W; h = H; canvas.width = Math.round(W * pr); canvas.height = Math.round(H * pr); gl.viewport(0, 0, canvas.width, canvas.height); },
-    pointer(x, y) { mx = x; my = y; }, paint(hex) { cOld = cNew; cNew = lin(hex); swap = still ? 1 : 0; since = still ? 99 : 0; }, room(hex) { roomTo = lin(hex); }, finish(s) { silkTo = s ? 1 : 0; },
+    pointer(x, y) { mx = x; my = y; }, 
+    // a new colour mid-stroke blends into the strokes under way, so the wall never snaps
+    paint(hex) { cTo = lin(hex); if (still) { cOld = cNew = cTo; } else if (swap >= 1) { cOld = cNew; cNew = cTo; swap = since = 0; } }, room(hex) { roomTo = lin(hex); }, finish(s) { silkTo = s ? 1 : 0; },
     // skyT: light the scene as at another moment of the film, without moving the camera
     draw(t, dt, skyT) {
       if (!still) time += dt; intro = Math.min(1, intro + dt / 2.6); open = Math.min(1, open + dt / 4.4); swap = Math.min(1, swap + dt / 2.8); since += dt;
-      const e = still ? 1 : 1 - Math.exp(-dt * 5); roomC = roomC.map((v, i) => v + (roomTo[i] - v) * e); silk += (silkTo - silk) * e; sx += (mx - sx) * Math.min(1, dt * 3); sy += (my - sy) * Math.min(1, dt * 3);
+      const e = still ? 1 : 1 - Math.exp(-dt * 5); cNew = cNew.map((v, i) => v + (cTo[i] - v) * e); roomC = roomC.map((v, i) => v + (roomTo[i] - v) * e); silk += (silkTo - silk) * e; sx += (mx - sx) * Math.min(1, dt * 3); sy += (my - sy) * Math.min(1, dt * 3);
       const asp = w / h, A = glide(WIDE, t), B = glide(TALL, t), k = clamp((1.25 - asp) / .5, 0, 1);
       // the opening: start close on the bare wall, then pull back once the strokes are on
       const close = (1 - ss(.3, 1, open)) * (1 - ss(0, .35, t));
@@ -129,7 +131,9 @@ export async function createFilm(canvas, opts = {}) {
       const inn = ss(5.3, 5.42, t); if (inn > 0) { const m = Math.min(133, 213 / asp); vh = vh + (Math.min(vh, m) - vh) * inn; } let vw = vh * asp;
       cy = Math.min(cy, 764 - vh / 2); cx = clamp(cx, Math.min(672, vw / 2 + 6), Math.max(672, 1338 - vw / 2)); if (inn > 0) { cx += (clamp(cx, 314.5 + vw / 2, 527.5 - vw / 2) - cx) * inn; cy += (clamp(cy, 457 + vh / 2, 590 - vh / 2) - cy) * inn; }
       const drift = still ? 0 : 1; gl.uniform4f(U('view'), cx + Math.sin(time * .2) * vw * .002 * drift, cy, vw, vh); f2('res', canvas.width, canvas.height); f2('par', (sx * 13 + Math.sin(time * .2) * 3) * drift, sy * 6 * drift);
-      const goal = key(skyT ?? t); sky = !sky || still ? goal : mixK(sky, goal, 1 - Math.exp(-dt * (skyT == null ? 14 : 2.6)));
+      // after a preview of the light, ease back to the film's own sky
+      skyRate = skyT == null ? Math.min(14, skyRate + dt * 3) : 2.6;
+      const goal = key(skyT ?? t); sky = !sky || still ? goal : mixK(sky, goal, 1 - Math.exp(-dt * skyRate));
       const s = sky; f3('top', s[1]); f3('low', s[2]); f3('sun', s[3]); ['power', 'cloud', 'rain', 'night', 'wet', 'soft'].forEach((n, i) => f1(n, s[4 + i]));
       f3('cOld', cOld); f3('cNew', cNew); f3('cRoom', roomC); f1('time', time); f1('stripe', 1 - Math.pow(1 - intro, 2.2)); f1('swap', swap); f1('silk', silk);
       f1('gloss', still ? 0 : Math.exp(-since / 2.4)); f1('wetp', still ? 0 : (t > 2.95 ? 1 - ss(3.25, 3.75, t) : 0)); f1('fall', fall);

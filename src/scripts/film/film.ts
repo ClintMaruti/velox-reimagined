@@ -1,4 +1,6 @@
 import { bindSelection } from '../selection';
+import { Spring } from './motion';
+import { createPail } from './pail';
 import { mark, timeline, yearMarks } from './timeline';
 
 // The colour chapter can be previewed at three times of day.
@@ -18,20 +20,31 @@ export function startFilm() {
 	const scroll = timeline(signal);
 	let target = scroll.update(scrollY);
 	let film: Film | undefined;
-	let t = target.t;
+	// A spring, so the film never starts, stops or turns round abruptly.
+	const t = new Spring(target.t, 11, 0.0001);
 	let ratio = Math.min(devicePixelRatio || 1, 2);
 	let preview: Light = 'day';
 	let last = 0,
 		elapsed = 0,
 		samples = 0,
-		frameId = 0;
+		frameId = 0,
+		shown = 0,
+		size = '';
 
 	const state = bindSelection(signal, (key) => {
-		if (key === 'exterior') film?.paint(state.exterior);
+		if (key === 'exterior') {
+			film?.paint(state.exterior);
+			pail.shade(state.exterior);
+		}
 		if (key === 'interior') film?.room(state.interior);
-		if (key === 'silk') film?.finish(state.silk);
+		if (key === 'silk') {
+			film?.finish(state.silk);
+			pail.finish(state.silk);
+			document.dispatchEvent(new CustomEvent('velox:finish', { detail: state.silk ? 'silk' : 'matt' }));
+		}
 		requestDraw();
 	});
+	const pail = createPail(signal, slow, { shade: state.exterior, silk: state.silk });
 
 	function setLight(next: Light) {
 		preview = next;
@@ -42,7 +55,11 @@ export function startFilm() {
 	}
 
 	function fit() {
-		film?.size(innerWidth, stage.clientHeight, ratio);
+		// Resizing clears the canvas, so only do it when something changed.
+		const next = [innerWidth, stage.clientHeight, ratio].join();
+		if (!film || next === size) return;
+		size = next;
+		film.size(innerWidth, stage.clientHeight, ratio);
 	}
 
 	function requestDraw() {
@@ -60,13 +77,10 @@ export function startFilm() {
 		const raw = last ? now - last : 0;
 		last = now;
 		const dt = Math.min(0.05, raw / 1000);
-		t = slow ? target.t : t + (target.t - t) * (1 - Math.exp(-dt * 6.5));
-		if (Math.abs(target.t - t) < 1e-4) t = target.t;
+		if (slow) t.set(target.t);
+		else t.step(target.t, dt);
 		if (preview !== 'day' && Math.floor(target.t) !== 3) setLight('day');
-		film.draw(slow ? mark(t) : t, dt, light[preview]);
-		stage.classList.add('on');
-		if (slow) return;
-		if (raw > 0 && raw < 200 && ratio > 0.7) {
+		if (!slow && raw > 0 && raw < 200 && ratio > 0.7) {
 			elapsed += raw;
 			if (++samples === 40) {
 				if (elapsed / samples > 25) {
@@ -76,16 +90,42 @@ export function startFilm() {
 				samples = elapsed = 0;
 			}
 		}
+		// Draw last: a change of size above would otherwise show a blank frame.
+		film.draw(slow ? mark(t.value) : t.value, dt, light[preview]);
+		stage.classList.add('on');
+		if (slow) return;
 		requestDraw();
+	}
+
+	// Without WebGL, dissolve from one photograph to the next.
+	function showStill(chapter: number) {
+		shown = chapter;
+		const image = new Image();
+		image.onload = () => {
+			if (shown !== chapter || film || signal.aborted) return;
+			const layer = document.createElement('div');
+			layer.className = 'still';
+			layer.style.backgroundImage = `url("${image.src}")`;
+			canvas.before(layer);
+			const settle = () => {
+				stage.style.backgroundImage = layer.style.backgroundImage;
+				layer.remove();
+			};
+			if (slow) settle();
+			else layer.animate({ opacity: [0, 1] }, { duration: 700, easing: 'ease' }).finished.then(settle, settle);
+		};
+		image.src = `${base}stills/still${chapter}.jpg`;
 	}
 
 	function update() {
 		target = scroll.update(scrollY);
-		if (!film) stage.style.backgroundImage = `url("${base}stills/still${target.chapter}.jpg")`;
+		pail.update(target.t);
+		if (!film && shown !== target.chapter) showStill(target.chapter);
 		requestDraw();
 	}
 	function resize() {
 		scroll.measure();
+		pail.measure();
 		fit();
 		update();
 	}
@@ -152,7 +192,7 @@ export function startFilm() {
 		if (!gl || gl.isContextLost() || gl.getError() !== gl.NO_ERROR) return fallback();
 		film = scene;
 		document.documentElement.classList.add('gl');
-		t = target.t;
+		t.set(target.t);
 		fit();
 		film.paint(state.exterior);
 		film.room(state.interior);

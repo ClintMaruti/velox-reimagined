@@ -108,6 +108,7 @@ const total = String(paints.length).padStart(2, '0');
 			at = button.getBoundingClientRect();
 		if (at.left < box.left || at.right > box.right) list.scrollBy({ left: at.left - box.left - 16 });
 		if (focus) shelf.focus({ preventScroll: true });
+		document.dispatchEvent(new Event('velox:product'));
 	}
 	function setSize(next: typeof size) {
 		size = next;
@@ -121,7 +122,10 @@ const total = String(paints.length).padStart(2, '0');
 	range.classList.add('live');
 	shelf.tabIndex = 0;
 	shelf.setAttribute('aria-label', 'Products. Use the left and right arrow keys to browse.');
-	show(0);
+	// Open on the pail the film ends with, and follow its Silk or Matt switch.
+	const open = (id: string) => show(items.findIndex((item) => item.id === `p-${id}`));
+	open('silk');
+	document.addEventListener('velox:finish', (event) => open((event as CustomEvent<string>).detail));
 	range.addEventListener('click', (event) => {
 		if (!(event.target instanceof Element)) return;
 		const button = event.target.closest<HTMLElement>('[data-go], [data-step], [data-size], [data-calc]');
@@ -273,6 +277,10 @@ const total = String(paints.length).padStart(2, '0');
 		width: min(100%, 560px);
 		height: auto;
 		filter: drop-shadow(0 30px 28px rgba(0, 0, 0, 0.32));
+	}
+	/* The travelling pail is on its way to this spot */
+	.waiting img {
+		visibility: hidden;
 	}
 	.live article:not([hidden]) img {
 		animation: arrive 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) both;
