@@ -1,0 +1,722 @@
+[
+ {
+  "name": "Blush Breeze",
+  "code": "VP-PR-101",
+  "hex": "#FDE4EC",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Rose Whisper",
+  "code": "VP-PR-102",
+  "hex": "#F7CED7",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Peach Glow",
+  "code": "VP-PO-103",
+  "hex": "#FFE7D1",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Coral Veil",
+  "code": "VP-PO-104",
+  "hex": "#FFD9C8",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Lemon Mist",
+  "code": "VP-PY-105",
+  "hex": "#FFF7D4",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Sunbeam Veil",
+  "code": "VP-PY-106",
+  "hex": "#FCEFC2",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Mint Veil",
+  "code": "VP-PG-107",
+  "hex": "#DFF8E1",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Pistachio Sky",
+  "code": "VP-PG-108",
+  "hex": "#D3F4D4",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Powder Sky",
+  "code": "VP-PB-109",
+  "hex": "#D9F0F8",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Ice Horizon",
+  "code": "VP-PB-110",
+  "hex": "#CFE8F3",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Lilac Haze",
+  "code": "VP-PP-111",
+  "hex": "#E9E2F5",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Orchid Veil",
+  "code": "VP-PP-112",
+  "hex": "#DCD3EB",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Cloud Silk",
+  "code": "VP-PN-113",
+  "hex": "#F4F4F4",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Soft Ivory",
+  "code": "VP-PN-114",
+  "hex": "#F8F1E7",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Almond Veil",
+  "code": "VP-PN-115",
+  "hex": "#ECE1D4",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Beige Whisper",
+  "code": "VP-PN-116",
+  "hex": "#E6DACF",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Rose Fog",
+  "code": "VP-PR-117",
+  "hex": "#E8BAC4",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Apricot Haze",
+  "code": "VP-PO-118",
+  "hex": "#F6C9B1",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Sage Drift",
+  "code": "VP-PG-119",
+  "hex": "#C7E0C7",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Dusty Aqua",
+  "code": "VP-PB-120",
+  "hex": "#C0D8DD",
+  "collection": "Pastels"
+ },
+ {
+  "name": "Fiery Pulse",
+  "code": "VP-BR-201",
+  "hex": "#FF4C4C",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Scarlet Heat",
+  "code": "VP-BR-202",
+  "hex": "#D72638",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Lava Ember",
+  "code": "VP-BO-203",
+  "hex": "#FF6F3C",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Sunset Blaze",
+  "code": "VP-BO-204",
+  "hex": "#F95738",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Solar Burst",
+  "code": "VP-BY-205",
+  "hex": "#FFD000",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Golden Flare",
+  "code": "VP-BY-206",
+  "hex": "#FFC300",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Emerald Strike",
+  "code": "VP-BG-207",
+  "hex": "#009E60",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Jungle Surge",
+  "code": "VP-BG-208",
+  "hex": "#0B8457",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Electric Wave",
+  "code": "VP-BB-209",
+  "hex": "#007BFF",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Sapphire Bolt",
+  "code": "VP-BB-210",
+  "hex": "#0033A0",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Royal Surge",
+  "code": "VP-BP-211",
+  "hex": "#6F42C1",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Vivid Violet",
+  "code": "VP-BP-212",
+  "hex": "#9400D3",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Charcoal Edge",
+  "code": "VP-BN-213",
+  "hex": "#333333",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Slate Shock",
+  "code": "VP-BN-214",
+  "hex": "#4B4E53",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Iron Punch",
+  "code": "VP-BN-215",
+  "hex": "#555D50",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Asphalt Force",
+  "code": "VP-BN-216",
+  "hex": "#2F4F4F",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Crimson Lava",
+  "code": "VP-BO-217",
+  "hex": "#B80F0A",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Acid Flash",
+  "code": "VP-BY-218",
+  "hex": "#E4FF1A",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Neon Fern",
+  "code": "VP-BG-219",
+  "hex": "#39FF14",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Cobalt Blaze",
+  "code": "VP-BB-220",
+  "hex": "#0047AB",
+  "collection": "Bold colours"
+ },
+ {
+  "name": "Arctic Whisper",
+  "code": "VP-NN-301",
+  "hex": "#FAFAFA",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Frost Veil",
+  "code": "VP-NN-302",
+  "hex": "#F5F5F5",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Ivory Mist",
+  "code": "VP-NN-303",
+  "hex": "#F9F6F0",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Soft Cotton",
+  "code": "VP-NN-304",
+  "hex": "#F2EEE9",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Sand Whisper",
+  "code": "VP-NW-305",
+  "hex": "#E6DCCF",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Almond Cream",
+  "code": "VP-NW-306",
+  "hex": "#D8CFC0",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Driftwood Beige",
+  "code": "VP-NW-307",
+  "hex": "#CFC4B2",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Dune Haze",
+  "code": "VP-NW-308",
+  "hex": "#C4B7A6",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Silver Veil",
+  "code": "VP-NC-309",
+  "hex": "#E1E1E1",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Misty Gray",
+  "code": "VP-NC-310",
+  "hex": "#D5D5D5",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Soft Pewter",
+  "code": "VP-NC-311",
+  "hex": "#CACACA",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Urban Fog",
+  "code": "VP-NC-312",
+  "hex": "#BFBFBF",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Greige Charm",
+  "code": "VP-ND-313",
+  "hex": "#A89F94",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Warm Stone",
+  "code": "VP-ND-314",
+  "hex": "#8F877F",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Cement Veil",
+  "code": "VP-ND-315",
+  "hex": "#77716C",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Smoky Shadow",
+  "code": "VP-ND-316",
+  "hex": "#5F5B56",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Graphite Edge",
+  "code": "VP-ND-317",
+  "hex": "#4B4844",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Charcoal Deep",
+  "code": "VP-ND-318",
+  "hex": "#3D3B38",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Iron Black",
+  "code": "VP-ND-319",
+  "hex": "#2C2B29",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Midnight Ash",
+  "code": "VP-ND-320",
+  "hex": "#1F1E1D",
+  "collection": "Neutrals"
+ },
+ {
+  "name": "Rustic Beige",
+  "code": "VP-ER-401",
+  "hex": "#D8C2A5",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Sandstone Glow",
+  "code": "VP-ER-402",
+  "hex": "#CBB18E",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Desert Clay",
+  "code": "VP-ER-403",
+  "hex": "#C49E85",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Tuscan Sunset",
+  "code": "VP-ER-404",
+  "hex": "#B58365",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Cocoa Dust",
+  "code": "VP-ED-405",
+  "hex": "#A97155",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Rustic Ember",
+  "code": "VP-ED-406",
+  "hex": "#8C5A44",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Burnt Ochre",
+  "code": "VP-ED-407",
+  "hex": "#7E4F3B",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Deep Mahogany",
+  "code": "VP-ED-408",
+  "hex": "#5A3226",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Clay Ember",
+  "code": "VP-EO-409",
+  "hex": "#E4B07D",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Desert Rust",
+  "code": "VP-EO-410",
+  "hex": "#CC8E58",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Canyon Blaze",
+  "code": "VP-EO-411",
+  "hex": "#B36943",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Sunset Terracotta",
+  "code": "VP-EO-412",
+  "hex": "#9F5636",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Sagewood",
+  "code": "VP-EG-413",
+  "hex": "#B2A38A",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Olive Bark",
+  "code": "VP-EG-414",
+  "hex": "#9A8C71",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Mossy Earth",
+  "code": "VP-EG-415",
+  "hex": "#7A6C54",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Deep Forest",
+  "code": "VP-EG-416",
+  "hex": "#5D5240",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Espresso Core",
+  "code": "VP-ED-417",
+  "hex": "#4B3A2F",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Mocha Depth",
+  "code": "VP-ED-418",
+  "hex": "#3D2F26",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Dark Walnut",
+  "code": "VP-ED-419",
+  "hex": "#322620",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Charred Earth",
+  "code": "VP-ED-420",
+  "hex": "#231A15",
+  "collection": "Earth tones"
+ },
+ {
+  "name": "Platinum Mist",
+  "code": "VP-MS-501",
+  "hex": "#E6E6E6",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Lunar Silver",
+  "code": "VP-MS-502",
+  "hex": "#C0C0C0",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Steel Chrome",
+  "code": "VP-MS-503",
+  "hex": "#A8A8A8",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Graphite Alloy",
+  "code": "VP-MS-504",
+  "hex": "#8B8B8B",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Champagne Glow",
+  "code": "VP-MG-505",
+  "hex": "#F7E7B4",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Rich Gold",
+  "code": "VP-MG-506",
+  "hex": "#FFD700",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Antique Brass",
+  "code": "VP-MG-507",
+  "hex": "#C8A165",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Deep Bronze",
+  "code": "VP-MG-508",
+  "hex": "#8C6E3F",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Rose Alloy",
+  "code": "VP-MC-509",
+  "hex": "#E6B7A8",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Polished Copper",
+  "code": "VP-MC-510",
+  "hex": "#B87333",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Burnished Bronze",
+  "code": "VP-MC-511",
+  "hex": "#8F5733",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Dark Alloy",
+  "code": "VP-MC-512",
+  "hex": "#5A3D2E",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Arctic Chrome",
+  "code": "VP-MB-513",
+  "hex": "#A3C9E2",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Steel Teal",
+  "code": "VP-MB-514",
+  "hex": "#4682B4",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Indigo Alloy",
+  "code": "VP-MB-515",
+  "hex": "#27408B",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Emerald Chrome",
+  "code": "VP-MG-516",
+  "hex": "#50C878",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Obsidian Steel",
+  "code": "VP-MD-517",
+  "hex": "#43464B",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Gunmetal Shadow",
+  "code": "VP-MD-518",
+  "hex": "#2A3439",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Dark Titanium",
+  "code": "VP-MD-519",
+  "hex": "#1F2326",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Carbon Black",
+  "code": "VP-MD-520",
+  "hex": "#0A0A0A",
+  "collection": "Metallics"
+ },
+ {
+  "name": "Pearl Veil",
+  "code": "VP-SP-601",
+  "hex": "#F7F3F9",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Opal Shimmer",
+  "code": "VP-SP-602",
+  "hex": "#E8E4F1",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Holographic Mist",
+  "code": "VP-SP-603",
+  "hex": "#DCD7EB",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Moonstone Glow",
+  "code": "VP-SP-604",
+  "hex": "#C6C1D9",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Neon Pink",
+  "code": "VP-SN-605",
+  "hex": "#FF1493",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Hot Magenta",
+  "code": "VP-SN-606",
+  "hex": "#FF00FF",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Neon Green",
+  "code": "VP-SN-607",
+  "hex": "#39FF14",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Neon Blue",
+  "code": "VP-SN-608",
+  "hex": "#1B03A3",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Aurora Glow",
+  "code": "VP-SG-609",
+  "hex": "#C5FF95",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Cosmic Lime",
+  "code": "VP-SG-610",
+  "hex": "#D0FF14",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Lunar Teal",
+  "code": "VP-SG-611",
+  "hex": "#00FFDD",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Stellar Violet",
+  "code": "VP-SG-612",
+  "hex": "#CC00FF",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Glitter Frost",
+  "code": "VP-ST-613",
+  "hex": "#F7F8F6",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Sparkle Silver",
+  "code": "VP-ST-614",
+  "hex": "#C9D1D3",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Lava Spark",
+  "code": "VP-ST-615",
+  "hex": "#E65100",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Galaxy Spark",
+  "code": "VP-ST-616",
+  "hex": "#120A8F",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Cyber Chrome",
+  "code": "VP-ST-617",
+  "hex": "#00E5FF",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Plasma Purple",
+  "code": "VP-ST-618",
+  "hex": "#9932CC",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Quantum Orange",
+  "code": "VP-ST-619",
+  "hex": "#FF6F00",
+  "collection": "Special effects"
+ },
+ {
+  "name": "Tech Noir Black",
+  "code": "VP-ST-620",
+  "hex": "#0D0D0D",
+  "collection": "Special effects"
+ }
+]

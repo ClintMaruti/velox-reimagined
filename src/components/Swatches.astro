@@ -1,0 +1,140 @@
+---
+import shades from '../data/shades.json';
+import { exterior, interior } from '../data/catalogue';
+
+interface Props {
+	id: 'ext' | 'int' | 'wall';
+}
+const { id } = Astro.props;
+const groups = {
+	ext: ['Exterior colour', exterior],
+	int: ['Interior colour', interior],
+	wall: ['Colour chart', shades],
+} as const;
+const [label, items] = groups[id];
+const choice = id === 'int' ? interior[0] : exterior[0];
+---
+
+<div id={id} class:list={{ sw: id !== 'wall' }} role="group" aria-label={label}>
+	{items.map((item) => (
+		<button
+			type="button"
+			style={{ '--c': item.hex }}
+			data-shade={item.hex}
+			data-code={item.code}
+			aria-label={id === 'wall' ? `${item.name}, ${item.code}` : item.name}
+			title={item.name}
+			aria-pressed={choice.code === item.code}
+		/>
+	))}
+</div>
+{id !== 'wall' && (
+	<p class="now" id={`${id}n`} aria-live="polite">
+		{choice.name}, {choice.code}
+	</p>
+)}
+<style>
+	.sw {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 6px;
+		margin-top: 16px;
+	}
+	.sw button {
+		width: 46px;
+		height: 46px;
+		background: transparent;
+		transition: transform 0.15s;
+	}
+	.sw button::before {
+		content: '';
+		display: block;
+		height: 100%;
+		background: var(--c);
+		clip-path: polygon(9px 0, 100% 0, calc(100% - 9px) 100%, 0 100%);
+	}
+	.sw button[aria-pressed='true'] {
+		transform: translateY(-7px);
+	}
+	.sw button:focus-visible {
+		outline-offset: 0;
+	}
+	.now {
+		margin-top: 12px;
+		font-weight: 600;
+	}
+	#wall {
+		display: grid;
+		grid-template-columns: repeat(20, 1fr);
+	}
+	#wall button {
+		aspect-ratio: 1/1.12;
+		min-height: 44px;
+		background: var(--c);
+		position: relative;
+	}
+	#wall button:is(:hover, :focus-visible, [aria-pressed='true']) {
+		z-index: 1;
+		outline: 4px solid white;
+		outline-offset: -4px;
+		box-shadow: 0 0 0 2px var(--navy);
+	}
+	#wall button:focus-visible {
+		outline-style: dashed;
+	}
+	@media (max-width: 879px) {
+		#wall {
+			grid-template-columns: repeat(10, 1fr);
+		}
+	}
+	@media (max-width: 820px) {
+		.sw {
+			gap: 3px;
+			margin-top: 22px;
+		}
+		.sw button {
+			flex: 1;
+			min-width: 44px;
+		}
+		.now {
+			margin-top: 8px;
+			font-size: 16px;
+			line-height: 1.4;
+		}
+	}
+	@media (min-width: 384px) and (max-width: 452px) {
+		/* Eight 44px targets need the full width here, so bleed to the screen edges. */
+		#ext {
+			margin-inline: calc(var(--gutter) * -1);
+			gap: 0;
+		}
+		#ext button {
+			padding-inline: 3px;
+		}
+		#ext button:first-child {
+			padding-left: 10px;
+		}
+		#ext button:last-child {
+			padding-right: 16px;
+		}
+	}
+	/* Ten columns would shrink the touch targets below 44px. */
+	@media (max-width: 439px) {
+		#wall {
+			grid-template-columns: repeat(8, 1fr);
+		}
+	}
+	@media (max-width: 383px) {
+		#ext {
+			gap: 8px 3px;
+		}
+		#ext button {
+			flex-basis: 22%;
+		}
+	}
+	@media (max-width: 351px) {
+		#wall {
+			grid-template-columns: repeat(auto-fit, minmax(44px, 1fr));
+		}
+	}
+</style>

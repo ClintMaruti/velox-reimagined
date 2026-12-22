@@ -1,0 +1,99 @@
+{
+ "currency": "KES",
+ "note": "Prices read from veloxpaints.com on 2026-12-22. The 20 L size is inferred from the pail label. Coverage comes from the generic rates in the current site calculator. Confirm all of these with Velox.",
+ "products": [
+  {
+   "id": "weather",
+   "name": "Weather Guard",
+   "use": "Outside walls. Flexible film that resists cracks, sun and rain.",
+   "price4L": 3469,
+   "price20L": 13400,
+   "panel": "#221c55",
+   "text": "#fff",
+   "image": "weather.webp",
+   "coverageM2PerLitre": 8
+  },
+  {
+   "id": "silk",
+   "name": "Vinyl Silk",
+   "use": "Living rooms and corridors. Soft sheen, wipes clean.",
+   "price4L": 3132,
+   "price20L": 11500,
+   "panel": "#5b2a91",
+   "text": "#fff",
+   "image": "silk.webp",
+   "coverageM2PerLitre": 10
+  },
+  {
+   "id": "matt",
+   "name": "Vinyl Matt",
+   "use": "Inside walls. Breathable, low odour, no shine.",
+   "price4L": 2784,
+   "price20L": 10500,
+   "panel": "#38b4e4",
+   "text": "#14204a",
+   "image": "matt.webp",
+   "coverageM2PerLitre": 10
+  },
+  {
+   "id": "covermatt",
+   "name": "Covermatt",
+   "use": "Ceilings and undercoats. High opacity, quick drying.",
+   "price4L": 1008,
+   "price20L": 4640,
+   "panel": "#17b691",
+   "text": "#14204a",
+   "image": "covermatt.webp",
+   "coverageM2PerLitre": 10
+  },
+  {
+   "id": "acryseal",
+   "name": "Acryseal",
+   "use": "Clear waterproof sealer for plaster, concrete and masonry.",
+   "price4L": 3354,
+   "price20L": 11040,
+   "panel": "#8cc63f",
+   "text": "#14204a",
+   "image": "acryseal.webp",
+   "coverageM2PerLitre": null
+  },
+  {
+   "id": "supergloss",
+   "name": "Super Gloss",
+   "use": "Extra-bright gloss that stands up to sun and weather.",
+   "price4L": 2800,
+   "price20L": 10540,
+   "panel": "#d9117e",
+   "text": "#fff",
+   "image": "supergloss.webp",
+   "coverageM2PerLitre": null
+  },
+  {
+   "id": "gloss",
+   "name": "Gloss",
+   "use": "Tough, glossy finish with strong adhesion.",
+   "price4L": 2084,
+   "price20L": 6530,
+   "panel": "#a81c2b",
+   "text": "#fff",
+   "image": "gloss.webp",
+   "coverageM2PerLitre": null
+  },
+  {
+   "id": "varnish",
+   "name": "Wood Varnish",
+   "use": "Shields timber from moisture, stains and scratches.",
+   "price4L": 3506,
+   "price20L": 11540,
+   "panel": "#f0831f",
+   "text": "#14204a",
+   "image": "varnish.webp",
+   "coverageM2PerLitre": null
+  }
+ ],
+ "skimCoat": {
+  "name": "Internal/External Skim Coat",
+  "size": "25 kg bag",
+  "price": 1110
+ }
+}

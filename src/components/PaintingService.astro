@@ -1,0 +1,87 @@
+---
+import { Image } from 'astro:assets';
+import crew from '../assets/velox/crew.webp';
+---
+
+<section class="after" id="service">
+	<Image
+		src={crew}
+		alt="Two painters on rope seats rolling green paint down a tall wall"
+		loading="lazy"
+	/>
+	<div>
+		<p class="eyebrow">Express Painting</p>
+		<h2>Rather not hold the roller?</h2>
+		<p>
+			Express Painting sends a trained, supervised crew for interiors, exteriors, waterproofing, wood and
+			metal.
+		</p>
+		<ul>
+			<li>Free site visit and a quote for your exact walls</li>
+			<li>Furniture and floors covered before a tin is opened</li>
+			<li>Low-noise, low-dust machine tools</li>
+			<li>Site cleaned up when the painting is done</li>
+		</ul>
+		<a class="btn" href="#contact">
+			Book a site visit
+		</a>
+		<h3>Run a hardware shop or a site?</h3>
+		<p>Ask about bulk orders, dealer display material and fast fulfilment.</p>
+	</div>
+</section>
+<style>
+	section {
+		background: white;
+		display: grid;
+		grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+	}
+	img {
+		display: block;
+		width: 100%;
+		height: 100%;
+		min-height: 360px;
+		object-fit: cover;
+	}
+	div {
+		padding: clamp(40px, 6vw, 96px) var(--gutter);
+	}
+	.eyebrow {
+		margin: 0 0 12px;
+		color: var(--blue);
+		font-size: 15px;
+	}
+	h2 {
+		font-weight: 800;
+		letter-spacing: -0.03em;
+	}
+	p {
+		margin-top: 16px;
+		font-size: 19px;
+		max-width: 32em;
+	}
+	ul {
+		list-style: none;
+		margin: 26px 0 30px;
+		padding: 0;
+	}
+	li {
+		padding: 13px 0;
+		border-top: 1px solid var(--concrete);
+		font-weight: 500;
+		font-size: 19px;
+	}
+	h3 {
+		font-size: 27px;
+		line-height: 1.15;
+		margin-top: 52px;
+		font-weight: 700;
+	}
+	h3 + p {
+		margin-top: 8px;
+	}
+	@media (max-width: 820px) {
+		section {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

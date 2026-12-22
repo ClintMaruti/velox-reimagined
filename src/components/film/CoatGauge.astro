@@ -1,0 +1,81 @@
+---
+import { chapters } from '../../data/chapters';
+---
+
+<nav id="gauge" aria-label="Coats">
+	{chapters.map(({ id, label, colour }) => (
+		<a href={`#${id}`} aria-label={label} style={{ '--c': colour }}>
+			<span>{label}</span>
+			<i aria-hidden="true"></i>
+		</a>
+	))}
+</nav>
+<style>
+	nav {
+		position: fixed;
+		right: var(--gutter);
+		top: 50%;
+		z-index: 10;
+		transform: translateY(-50%);
+		display: grid;
+		transition: opacity 0.3s;
+	}
+	nav.off {
+		opacity: 0;
+		visibility: hidden;
+	}
+	a {
+		display: flex;
+		align-items: center;
+		justify-content: flex-end;
+		gap: 12px;
+		min-height: 44px;
+		color: white;
+		text-decoration: none;
+		font-weight: 600;
+		font-size: 13px;
+		letter-spacing: 0.12em;
+		text-transform: uppercase;
+		text-shadow: 0 1px 8px rgba(8, 16, 44, 0.9);
+	}
+	i {
+		width: 44px;
+		height: 8px;
+		clip-path: polygon(3px 0, 100% 0, calc(100% - 3px) 100%, 0 100%);
+		background: linear-gradient(90deg, var(--c) var(--progress, 0%), rgba(255, 255, 255, 0.28) 0);
+		transition: width 0.3s;
+	}
+	a[aria-current] i {
+		width: 60px;
+	}
+	span {
+		opacity: 0;
+		transition: opacity 0.2s;
+	}
+	a:is(:hover, :focus-visible, [aria-current]) span {
+		opacity: 1;
+	}
+	@media (max-width: 820px) {
+		nav {
+			top: 54px;
+			transform: none;
+			left: var(--gutter);
+			grid-template-columns: repeat(6, 1fr);
+			gap: 4px;
+		}
+		i,
+		a[aria-current] i {
+			width: 100%;
+			height: 5px;
+			clip-path: none;
+		}
+		span {
+			display: none;
+		}
+	}
+	@media (scripting: none) {
+		nav {
+			display: none;
+		}
+	}
+</style>

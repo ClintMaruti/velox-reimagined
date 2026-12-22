@@ -1,0 +1,26 @@
+{
+ "name": "Velox Paints",
+ "tagline": "Built to endure",
+ "phone": "+254794216281",
+ "phoneDisplay": "0794 216 281",
+ "email": "sales@veloxpaints.com",
+ "address": "Ruaka bypass, near Isuzu TMD, Nairobi",
+ "exteriorPicks": [
+  "Golden Flare",
+  "Sunset Terracotta",
+  "Scarlet Heat",
+  "Jungle Surge",
+  "Cobalt Blaze",
+  "Rose Fog",
+  "Sagewood",
+  "Soft Cotton"
+ ],
+ "interiorPicks": [
+  "Jungle Surge",
+  "Dusty Aqua",
+  "Clay Ember",
+  "Rose Fog",
+  "Sapphire Bolt",
+  "Ivory Mist"
+ ]
+}

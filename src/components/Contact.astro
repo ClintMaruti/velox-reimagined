@@ -1,0 +1,101 @@
+---
+import site from '../data/site.json';
+const [address, city] = site.address.split(/, (?=[^,]+$)/);
+---
+
+<section class="after" id="contact">
+	<p class="eyebrow">Contact</p>
+	<h2>Tell us about the wall</h2>
+	<div class="bars">
+		<a href={`tel:${site.phone}`}>
+			{site.phoneDisplay}
+			<span>Call</span>
+		</a>
+		<a href={`mailto:${site.email}`}>
+			{site.email}
+			<span>Email</span>
+		</a>
+		<div>
+			{address}
+			<span>Visit</span>
+		</div>
+	</div>
+	<footer>
+		<span>
+			{site.name}, {city}
+		</span>
+		<span>Redesign concept, not the live site. House and room images are AI-generated.</span>
+	</footer>
+</section>
+<style>
+	section {
+		background: var(--blue);
+		color: white;
+		padding-top: clamp(56px, 8vw, 110px);
+	}
+	.eyebrow {
+		padding: 0 var(--gutter);
+		margin-bottom: 12px;
+		color: var(--yellow);
+	}
+	h2 {
+		padding: 0 var(--gutter);
+		max-width: 14em;
+		font-weight: 800;
+		letter-spacing: -0.03em;
+	}
+	.bars {
+		display: grid;
+		gap: 14px;
+		margin-top: 44px;
+	}
+	.bars > * {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 4px 28px;
+		align-items: baseline;
+		justify-content: space-between;
+		text-decoration: none;
+		color: var(--navy);
+		padding: 22px var(--gutter) 24px calc(var(--gutter) + 30px);
+		clip-path: polygon(34px 0, 100% 0, 100% 100%, 0 100%);
+		font-weight: 700;
+		font-size: clamp(24px, 4vw, 56px);
+		line-height: 1.1;
+		letter-spacing: -0.02em;
+		transition: margin 0.35s cubic-bezier(0.2, 0.8, 0.2, 1);
+		overflow-wrap: anywhere;
+	}
+	a:first-child {
+		background: var(--green);
+		margin-left: 10vw;
+	}
+	a:nth-child(2) {
+		background: var(--yellow);
+		margin-left: 6vw;
+	}
+	.bars div {
+		background: #ff6a4a;
+		margin-left: 2vw;
+	}
+	.bars a:hover {
+		margin-left: 0;
+	}
+	.bars span {
+		font-size: 19px;
+		font-weight: 600;
+		letter-spacing: 0;
+	}
+	a:focus-visible {
+		outline: 4px solid white;
+		outline-offset: -8px;
+	}
+	footer {
+		padding: 34px var(--gutter) 40px;
+		display: flex;
+		flex-wrap: wrap;
+		gap: 8px 40px;
+		justify-content: space-between;
+		font-size: 16px;
+	}
+</style>
